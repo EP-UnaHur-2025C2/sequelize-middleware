@@ -36,8 +36,36 @@ const crearSerie = async (req, res) => {
     }
 }
 
+const actualizarSerie = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { nombre, temporadas, estado } = req.body;
+        const serie = await Serie.findByPk(id);
+        if (!serie) return res.status(404).json({ error: 'Serie no encontrada' });
+        await serie.update({ nombre, temporadas, estado });
+        res.json(serie);
+    } catch (error) {
+        res.status(500).json({message: "Error al sctualizar la serie"})
+    }
+    
+  }
+
+const eliminarSerie =  async (req, res) => {
+    try {
+        const { id } = req.params;
+        const serie = await Serie.findByPk(id);
+        if (!serie) return res.status(404).json({ error: 'Serie no encontrada' });
+        await serie.destroy();
+        res.status(204).send();
+    } catch (error) {
+         res.status(500).json({message: "Error al eliminar la serie"})
+    }
+  }
+
 module.exports = {
     obtenerSeries,
     obtenerSerie,
-    crearSerie
+    crearSerie,
+    actualizarSerie,
+    eliminarSerie
 }
