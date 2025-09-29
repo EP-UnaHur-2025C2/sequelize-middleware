@@ -1,11 +1,13 @@
 const express = require('express')
 const db = require('../db/models')
 const router = require('./routes/serieRoutes')
+const actorRouter = require('./routes/actorRoutes')
 const app = express()
 
 app.use(express.json())
 
 app.use('/series', router)
+app.use('/actores', actorRouter)
 
 const PORT = 3000
 

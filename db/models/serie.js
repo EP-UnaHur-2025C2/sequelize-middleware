@@ -13,6 +13,11 @@ module.exports = (sequelize, DataTypes) => {
       Serie.hasMany(models.Episodio, {
         foreignKey: 'serieId',
       })
+      Serie.belongsToMany(models.Actor, {
+        through: 'SerieActores',
+        foreignKey: 'serieId',
+        otherKey: 'actorId'
+      })
     }
   }
   Serie.init({
